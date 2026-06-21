@@ -1,0 +1,44 @@
+[project]
+name = "pydoll-tools"
+version = "0.1.0"
+description = "pydoll-based browser automation, usable as an MCP server or as LangChain/LangGraph tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Filip Nyquist", email = "fillerix99@gmail.com" }]
+keywords = ["pydoll", "browser", "automation", "mcp", "langchain", "langgraph", "agents"]
+dependencies = [
+    "pydoll-python>=2.8",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+langchain = ["langchain-core>=0.3", "langgraph>=0.2"]
+all = ["mcp>=1.2", "langchain-core>=0.3", "langgraph>=0.2"]
+dev = [
+    "mcp>=1.2",
+    "langchain-core>=0.3",
+    "langgraph>=0.2",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+pydoll-mcp = "pydoll_tools.mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydoll_tools"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
